@@ -233,6 +233,27 @@
       fill: currentColor;
     }
 
+    .bmc {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 650;
+      line-height: 1.2;
+      text-decoration: none;
+    }
+
+    .bmc:hover,
+    .bmc:focus-visible {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+
     footer {
       margin-top: 28px;
       padding: 28px 0 48px;
@@ -263,6 +284,7 @@
       .app-card { flex-direction: column; padding: 16px; gap: 12px; }
       .app-card img { width: 72px; height: 72px; min-width: 72px; max-width: 72px; flex: 0 0 72px; }
       .app-store { width: 100%; max-width: 100%; box-sizing: border-box; justify-content: center; }
+      .bmc { width: 100%; max-width: 100%; box-sizing: border-box; }
     }
   </style>
 </head>
@@ -279,6 +301,7 @@
         <li><a href="#support">サポート・FAQ</a></li>
         <li><a href="#privacy">プライバシーポリシー</a></li>
         <li><a href="#terms">利用規約</a></li>
+        <li><a href="#tip">開発を応援する</a></li>
       </ul>
     </nav>
 
@@ -410,6 +433,14 @@
 
         <h3>5. 準拠法・管轄</h3>
         <p>本規約の解釈および適用は日本法に準拠するものとし、本アプリに関して紛争が生じた場合には、東京地方裁判所を第一審の専属的合意管轄裁判所とします。</p>
+      </section>
+
+      <section id="tip">
+        <h2>5. 開発を応援する</h2>
+        <p>GRAMAQ シリーズおよび姉妹アプリの聖書アプリ『TriWord』は、完全無料・広告なしで公開しています。課金による機能解放や対価は一切ありません。もし日々の学習や通読のお役に立ちましたら、任意のチップで開発と維持を応援していただけます。</p>
+        <p>
+          <a class="bmc" href="https://www.buymeacoffee.com/gramaq" target="_blank" rel="noopener noreferrer">Buy Me a Coffee で応援する</a>
+        </p>
       </section>
     </main>
 
