@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TriWord — 口語訳・文語訳・KJV</title>
+  <meta name="description" content="口語訳・文語訳・KJVの3訳で御言葉を味わう、完全無料・広告なしの聖書アプリ TriWord の公式サポートページです。">
+  <style>
+    :root {
+      --obsidian: #0B0B0C;
+      --charcoal: #181715;
+      --ink: #1C1B18;
+      --gold: #D4AF37;
+      --gold-soft: #F5E6B8;
+      --gold-deep: #997A28;
+      --cream: #FAF6EE;
+      --cream-card: #FFFCF6;
+      --text: #2A261F;
+      --muted: #6A6256;
+      --line: rgba(212, 175, 55, 0.28);
+      --shadow: 0 18px 50px rgba(11, 11, 12, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--cream);
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+      line-height: 1.75;
+    }
+
+    a { color: var(--gold-deep); }
+    a:hover { color: var(--gold); }
+
+    .lang-en { display: none !important; }
+    html[data-lang="en"] .lang-ja { display: none !important; }
+    html[data-lang="en"] .lang-en { display: revert !important; }
+    html[data-lang="en"] a.btn.lang-en { display: inline-block !important; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 22px;
+      background: linear-gradient(180deg, var(--obsidian), var(--charcoal));
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      color: var(--gold-soft);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 22%;
+      border: 1px solid rgba(245, 230, 184, 0.45);
+    }
+
+    .brand span {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .lang-toggle {
+      display: flex;
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .lang-toggle button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--gold-soft);
+      padding: 7px 14px;
+      font: inherit;
+      font-size: 0.86rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .lang-toggle button[aria-pressed="true"] {
+      background: linear-gradient(180deg, #E8C96A, var(--gold));
+      color: var(--obsidian);
+    }
+
+    .hero {
+      padding: 64px 22px 56px;
+      text-align: center;
+      color: var(--gold-soft);
+      background:
+        radial-gradient(circle at 50% 28%, #1C1B18 0%, #12110F 42%, var(--obsidian) 100%);
+    }
+
+    .hero-icon {
+      width: min(168px, 42vw);
+      height: auto;
+      border-radius: 22%;
+      border: 1px solid rgba(245, 230, 184, 0.55);
+      box-shadow:
+        0 0 0 6px rgba(212, 175, 55, 0.08),
+        0 22px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero h1 {
+      margin: 22px 0 10px;
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      letter-spacing: 0.16em;
+      font-weight: 600;
+      color: var(--gold-soft);
+    }
+
+    .hero p {
+      max-width: 46rem;
+      margin: 0 auto;
+      color: #E8D7A8;
+      font-size: 1.05rem;
+    }
+
+    .hero p.hero-copy {
+      max-width: 760px;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      line-break: strict;
+    }
+
+    .hero p.hero-sub {
+      max-width: 42rem;
+      margin: 12px auto 0;
+      color: #E8D7A8;
+      font-size: 0.98rem;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      line-break: strict;
+    }
+
+    .hero-copy .sp-only { display: none; }
+
+    main {
+      width: min(980px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 42px 0 24px;
+    }
+
+    section { margin-bottom: 48px; }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: 1.45rem;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 1px;
+      margin-top: 10px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .lead { color: var(--muted); margin-top: 0; }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--cream-card);
+      border: 1px solid rgba(153, 122, 40, 0.16);
+      border-radius: 18px;
+      padding: 20px 20px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    .card p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+
+    .panel {
+      background: var(--cream-card);
+      border: 1px solid rgba(153, 122, 40, 0.16);
+      border-radius: 20px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    ol.guide, ul.plain {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+    }
+
+    ol.guide li, ul.plain li { margin: 0.45rem 0; }
+
+    .contact {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: #F3EBDD;
+      border: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .tip {
+      text-align: center;
+      padding: 32px 24px;
+      background:
+        radial-gradient(circle at 50% 0%, #1C1B18, var(--obsidian) 70%);
+      color: var(--gold-soft);
+      border-radius: 22px;
+      border: 1px solid var(--line);
+    }
+
+    .tip h2 { color: var(--gold-soft); }
+    .tip h2::after { margin-left: auto; margin-right: auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); width: 72px; }
+    .tip p { max-width: 38rem; margin: 0 auto 20px; color: #E4D3A4; }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--obsidian);
+      background: linear-gradient(180deg, var(--gold-soft), var(--gold) 55%, var(--gold-deep));
+      border: 1px solid rgba(245, 230, 184, 0.5);
+      letter-spacing: 0.04em;
+    }
+
+    .btn:hover { color: var(--obsidian); filter: brightness(1.05); }
+
+    .site-footer {
+      margin-top: 28px;
+      padding: 28px 22px 36px;
+      text-align: center;
+      background: linear-gradient(180deg, var(--charcoal), var(--obsidian));
+      color: #CDB98A;
+      border-top: 1px solid var(--line);
+    }
+
+    .site-footer a { color: var(--gold-soft); }
+    .site-footer p { margin: 8px 0 0; font-size: 0.92rem; }
+
+    @media (max-width: 760px) {
+      .hero-copy .sp-only { display: inline; }
+    }
+
+    @media (max-width: 640px) {
+      .site-header { padding: 12px 14px; }
+      .hero { padding: 44px 14px 48px; }
+      .hero p.hero-copy { font-size: 0.98rem; }
+      .panel, .tip { padding: 22px 18px; }
+      .lang-toggle button { padding: 7px 11px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top">
+      <img src="app-icon.png" alt="TriWord">
+      <span>TriWord</span>
+    </a>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-set-lang="ja" aria-pressed="true">日本語</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <div class="hero" id="top">
+    <img class="hero-icon" src="app-icon.png" alt="TriWord app icon">
+    <h1>TriWord</h1>
+    <p class="hero-copy lang-ja">口語訳・文語訳・KJVの3訳で御言葉を味わう、<br class="sp-only">完全無料・広告なしの聖書アプリ</p>
+    <p class="hero-sub lang-ja">英語（KJV）と対照しながら、ふりがなと音声付きで日本語の聖書を深く学べるため、日本語学習者にも最適です。</p>
+    <p class="hero-copy lang-en">Read KJV side-by-side with Japanese (Kougo &amp; Bungo) featuring full Furigana (ruby text), traditional vertical layout, and offline audio—ideal for both devotion and Japanese language learners.</p>
+  </div>
+
+  <main>
+    <section id="features">
+      <h2 class="lang-ja">主な特徴</h2>
+      <h2 class="lang-en">Key Features</h2>
+      <p class="lead lang-ja">静かに読み、比べ、書き留めるための機能に加え、KJVとの対照・ふりがな・朗読音声によって、日本語学習者にも深く学べる構成です。</p>
+      <p class="lead lang-en">Compare Japanese with KJV, follow Furigana, and listen offline—useful for devotion and for Japanese language learners.</p>
+      <div class="features">
+        <article class="card">
+          <h3 class="lang-ja">3訳対訳表示</h3>
+          <h3 class="lang-en">Three-Translation Parallel View</h3>
+          <p class="lang-ja">口語訳・文語訳・KJVを単独表示、または2訳の対訳で読めます。KJVと日本語を並べて意味を確かめられるため、日本語学習者にも読み進めやすい構成です。</p>
+          <p class="lang-en">Read Kougo, Bungo, or KJV alone, or compare Japanese side-by-side with KJV. Learners can check meaning in English while following the Japanese text.</p>
+        </article>
+        <article class="card">
+          <h3 class="lang-ja">本格縦書き組版と紙面ルビ</h3>
+          <h3 class="lang-en">Vertical Layout &amp; Furigana</h3>
+          <p class="lang-ja">日本語の単独表示では縦書きに切り替えられます。口語訳・文語訳には紙面に近いふりがな（ルビ）を表示でき、漢字の読みを追いながら日本語の本文を学べます。</p>
+          <p class="lang-en">Japanese reading can switch to traditional vertical layout. Full Furigana on Kougo and Bungo helps learners read kanji in context, and ruby can be turned off.</p>
+        </article>
+        <article class="card">
+          <h3 class="lang-ja">完全オフライン口語訳朗読</h3>
+          <h3 class="lang-en">Offline Japanese Audio</h3>
+          <p class="lang-ja">口語訳の朗読音声はアプリ内に同梱されています。通信せずに再生でき、本文を追いながら聴くことで読解と聴解の両方を深められます。</p>
+          <p class="lang-en">Kougo audio is bundled and plays offline. Learners can listen while following the Japanese text, strengthening both reading and listening.</p>
+        </article>
+        <article class="card">
+          <h3 class="lang-ja">Apple Pencil手書きメモ</h3>
+          <h3 class="lang-en">Apple Pencil handwritten notes</h3>
+          <p class="lang-ja">節ごとに文字メモと手書きメモを残せます。iPadでは Apple Pencil で書き込み、あとからしおりタブで見返せます。</p>
+          <p class="lang-en">Each verse can hold typed notes and handwriting. On iPad you can write with Apple Pencil, then review notes later from the Bookmarks tab.</p>
+        </article>
+        <article class="card">
+          <h3 class="lang-ja">コンコルダンス検索</h3>
+          <h3 class="lang-en">Concordance search</h3>
+          <p class="lang-ja">キーワード検索に加え、「ヨハネ 3:16」「John 3:16」のような参照ジャンプにも対応しています。訳や旧新約で結果を絞り込めます。</p>
+          <p class="lang-en">Search by keyword, or jump by reference such as “John 3:16” or 「ヨハネ 3:16」. Results can be filtered by translation and testament.</p>
+        </article>
+        <article class="card">
+          <h3 class="lang-ja">完全無料＆広告なし</h3>
+          <h3 class="lang-en">Completely free, with no ads</h3>
+          <p class="lang-ja">アカウント登録は不要です。広告も課金による機能解放もなく、すべての機能を無料でお使いいただけます。</p>
+          <p class="lang-en">No account is required. There are no ads and no paid unlocks. Every feature is available at no charge.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Support URL section: App Store Connect のサポートURLには、このページの #support を指定できます。 -->
+    <section id="support">
+      <h2 class="lang-ja">サポート・お問い合わせ</h2>
+      <h2 class="lang-en">Support</h2>
+      <div class="panel">
+        <p class="lead lang-ja">はじめてお使いになる方向けの、簡単な操作ガイドです。</p>
+        <p class="lead lang-en">A short guide for first-time readers.</p>
+        <ol class="guide lang-ja">
+          <li>下部の「聖書」タブで書巻と章を選び、本文を読み進めます。左右のスワイプでも章を移動できます。</li>
+          <li>設定から表示モード、主たる訳、対訳、文字サイズ、ルビ、縦書きを変更できます。</li>
+          <li>節をタップすると、ハイライト、しおり、メモ、朗読などの操作メニューが開きます。</li>
+          <li>「検索」ではキーワードまたは「ヨハネ 3:16」のような参照で該当箇所へ移動できます。</li>
+          <li>「通読」では今日の箇所、読書プラン、これまでの読了記録を確認できます。</li>
+        </ol>
+        <ol class="guide lang-en">
+          <li>Open the Bible tab, choose a book and chapter, then read. Swipe left or right to move between chapters.</li>
+          <li>In Settings, change display mode, primary translation, parallel text, type size, ruby, and vertical writing.</li>
+          <li>Tap a verse to highlight it, add a bookmark, write a note, or start audio reading.</li>
+          <li>Use Search for keywords or references such as John 3:16.</li>
+          <li>The Reading Plan tab shows today’s passage, available plans, and your progress.</li>
+        </ol>
+
+        <div class="contact">
+          <p class="lang-ja"><strong>お問い合わせ</strong><br>
+            <!-- CONTACT_EMAIL: 公開前に実際のサポート用メールアドレスへ差し替えてください。 -->
+            メール: <a href="mailto:support@gramaq.com">support@gramaq.com</a><br>
+            ご利用中の端末（iPhone / iPad）、iOSのバージョン、起きている状況を添えていただけると助かります。
+          </p>
+          <p class="lang-en"><strong>Contact</strong><br>
+            <!-- CONTACT_EMAIL: Replace with the live support address before publishing. -->
+            Email: <a href="mailto:support@gramaq.com">support@gramaq.com</a><br>
+            Please include your device (iPhone or iPad), iOS version, and a short description of the issue.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tip">
+      <div class="tip">
+        <h2 class="lang-ja">開発を応援する</h2>
+        <h2 class="lang-en">Support the Developer</h2>
+        <p class="lang-ja">TriWord は完全無料・広告なしで公開しています。機能の解放や対価は一切ありません。もし日々の通読のお役に立ちましたら、任意のチップで開発と維持を応援していただけます。</p>
+        <p class="lang-en">TriWord is offered completely free and without ads. Nothing is locked behind payment. If the app has been useful in your daily reading, an optional tip helps keep development and maintenance going.</p>
+        <!-- TIP_JAR_URL: Buy Me a Coffee の公開URLに差し替えてください。プレースホルダー: https://buymeacoffee.com/yourname -->
+        <a class="btn lang-ja" href="https://buymeacoffee.com/yourname" rel="noopener noreferrer">Buy Me a Coffee で応援する</a>
+        <a class="btn lang-en" href="https://buymeacoffee.com/yourname" rel="noopener noreferrer">Leave an optional tip</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="lang-ja" href="privacy.html">プライバシーポリシー</a>
+    <a class="lang-en" href="privacy.html">Privacy Policy</a>
+    <p>© 2027 TriWord / Gramaq</p>
+  </footer>
+
+  <script>
+    (function () {
+      var storageKey = "triword-site-lang";
+
+      function detectLanguage() {
+        try {
+          var saved = localStorage.getItem(storageKey);
+          if (saved === "ja" || saved === "en") return saved;
+        } catch (e) {}
+        var nav = (navigator.language || navigator.userLanguage || "ja").toLowerCase();
+        if (nav.indexOf("ja") === 0) return "ja";
+        if (nav.indexOf("en") === 0) return "en";
+        return "ja";
+      }
+
+      function applyLanguage(lang) {
+        document.documentElement.lang = lang;
+        document.documentElement.setAttribute("data-lang", lang);
+        document.title = lang === "en"
+          ? "TriWord — Japanese Bible with KJV, Furigana, and Audio"
+          : "TriWord — 口語訳・文語訳・KJV";
+        var buttons = document.querySelectorAll("[data-set-lang]");
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-set-lang") === lang ? "true" : "false");
+        }
+        try { localStorage.setItem(storageKey, lang); } catch (e) {}
+      }
+
+      applyLanguage(detectLanguage());
+
+      document.querySelector(".lang-toggle").addEventListener("click", function (event) {
+        var button = event.target.closest("[data-set-lang]");
+        if (!button) return;
+        applyLanguage(button.getAttribute("data-set-lang"));
+      });
+    })();
+  </script>
+</body>
+</html>

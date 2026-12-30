@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>プライバシーポリシー — TriWord</title>
+  <meta name="description" content="TriWord のプライバシーポリシー。個人情報の収集、広告、解析、トラッキングは行いません。">
+  <style>
+    :root {
+      --obsidian: #0B0B0C;
+      --charcoal: #181715;
+      --ink: #1C1B18;
+      --gold: #D4AF37;
+      --gold-soft: #F5E6B8;
+      --gold-deep: #997A28;
+      --cream: #FAF6EE;
+      --cream-card: #FFFCF6;
+      --text: #2A261F;
+      --muted: #6A6256;
+      --line: rgba(212, 175, 55, 0.28);
+      --shadow: 0 18px 50px rgba(11, 11, 12, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--cream);
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+      line-height: 1.8;
+    }
+
+    a { color: var(--gold-deep); }
+    a:hover { color: var(--gold); }
+
+    .lang-en { display: none !important; }
+    html[data-lang="en"] .lang-ja { display: none !important; }
+    html[data-lang="en"] .lang-en { display: revert !important; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 22px;
+      background: linear-gradient(180deg, var(--obsidian), var(--charcoal));
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      color: var(--gold-soft);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 22%;
+      border: 1px solid rgba(245, 230, 184, 0.45);
+    }
+
+    .lang-toggle {
+      display: flex;
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .lang-toggle button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--gold-soft);
+      padding: 7px 14px;
+      font: inherit;
+      font-size: 0.86rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .lang-toggle button[aria-pressed="true"] {
+      background: linear-gradient(180deg, #E8C96A, var(--gold));
+      color: var(--obsidian);
+    }
+
+    .hero {
+      padding: 48px 22px 40px;
+      text-align: center;
+      color: var(--gold-soft);
+      background: radial-gradient(circle at 50% 20%, #1C1B18 0%, #12110F 46%, var(--obsidian) 100%);
+    }
+
+    .hero-icon {
+      width: 88px;
+      height: 88px;
+      border-radius: 22%;
+      border: 1px solid rgba(245, 230, 184, 0.55);
+      box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.08), 0 16px 36px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero h1 {
+      margin: 18px 0 8px;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    .hero p { margin: 0; color: #E8D7A8; }
+
+    main {
+      width: min(820px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 36px 0 20px;
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 18px;
+      text-decoration: none;
+    }
+
+    .panel {
+      background: var(--cream-card);
+      border: 1px solid rgba(153, 122, 40, 0.16);
+      border-radius: 20px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    h2:first-of-type { margin-top: 8px; }
+
+    p, li { color: var(--muted); }
+    ol { padding-left: 1.2rem; }
+    li { margin: 0.7rem 0; }
+
+    .meta {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(153, 122, 40, 0.16);
+    }
+
+    .site-footer {
+      margin-top: 28px;
+      padding: 28px 22px 36px;
+      text-align: center;
+      background: linear-gradient(180deg, var(--charcoal), var(--obsidian));
+      color: #CDB98A;
+      border-top: 1px solid var(--line);
+    }
+
+    .site-footer a { color: var(--gold-soft); }
+    .site-footer p { margin: 8px 0 0; font-size: 0.92rem; }
+
+    @media (max-width: 640px) {
+      .site-header { padding: 12px 14px; }
+      .panel { padding: 22px 18px; }
+      .lang-toggle button { padding: 7px 11px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="app-icon.png" alt="TriWord">
+      <span>TriWord</span>
+    </a>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-set-lang="ja" aria-pressed="true">日本語</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <img class="hero-icon" src="app-icon.png" alt="TriWord app icon">
+    <h1 class="lang-ja">プライバシーポリシー</h1>
+    <h1 class="lang-en">Privacy Policy</h1>
+    <p class="lang-ja">TriWord は、読むことに集中できるよう、個人情報を集めない設計です。</p>
+    <p class="lang-en">TriWord is designed so you can read without giving up personal information.</p>
+  </div>
+
+  <main>
+    <a class="back lang-ja" href="index.html">← サポートページへ戻る</a>
+    <a class="back lang-en" href="index.html">← Back to Support</a>
+
+    <article class="panel">
+      <p class="lang-ja">本ポリシーは、iPhone / iPad 向けアプリ「TriWord」および本公式サイトに適用されます。App Store Connect のプライバシーポリシーURLとして、このページを指定できます。</p>
+      <p class="lang-en">This policy applies to the TriWord app for iPhone and iPad, and to this official website. This page may be used as the Privacy Policy URL in App Store Connect.</p>
+
+      <h2 class="lang-ja">1. 個人情報の収集</h2>
+      <h2 class="lang-en">1. Collection of personal information</h2>
+      <p class="lang-ja">個人情報の収集は一切行いません。アカウント登録やログインは不要です。氏名、メールアドレス、位置情報、連絡先などをアプリが取得することもありません。</p>
+      <p class="lang-en">We do not collect personal information of any kind. No account registration or login is required. The app does not request your name, email address, location, or contacts.</p>
+
+      <h2 class="lang-ja">2. 聖書本文と朗読音声</h2>
+      <h2 class="lang-en">2. Scripture text and audio</h2>
+      <p class="lang-ja">聖書本文および朗読音声データはすべてアプリ内に同梱されており、完全オフラインで動作します。本文の表示や朗読のために、外部サーバーへ問い合わせることはありません。</p>
+      <p class="lang-en">The Bible text and audio-reading data are fully bundled in the app and work completely offline. Displaying Scripture or playing audio does not contact an external server.</p>
+
+      <h2 class="lang-ja">3. しおり・ハイライト・メモ・通読記録</h2>
+      <h2 class="lang-en">3. Bookmarks, highlights, notes, and reading progress</h2>
+      <p class="lang-ja">ユーザーが作成した「しおり」「ハイライト」「節メモ（手書きデータ含む）」「通読記録」は、お使いの端末ローカル（およびApple標準のiCloud同期範囲内）にのみ保存され、開発者や外部サーバーへ送信されることは一切ありません。</p>
+      <p class="lang-en">Bookmarks, highlights, verse notes (including handwriting), and reading progress are stored only on your device, and within Apple’s standard iCloud syncing where it applies. They are never sent to the developer or to any external server.</p>
+
+      <h2 class="lang-ja">4. 広告・解析・トラッキング</h2>
+      <h2 class="lang-en">4. Ads, analytics, and tracking</h2>
+      <p class="lang-ja">広告SDK、アクセス解析ツール、サードパーティのトラッキング技術は一切使用していません。</p>
+      <p class="lang-en">The app uses no advertising SDKs, analytics tools, or third-party tracking technologies.</p>
+
+      <h2 class="lang-ja">5. お問い合わせと改定日</h2>
+      <h2 class="lang-en">5. Contact and revision date</h2>
+      <div class="meta">
+        <p class="lang-ja">
+          本ポリシーに関するお問い合わせは、下記までご連絡ください。<br>
+          <!-- CONTACT_EMAIL: 公開前に実際のサポート用メールアドレスへ差し替えてください。 -->
+          メール: <a href="mailto:support@gramaq.com">support@gramaq.com</a><br>
+          改定日: 2027年1月
+        </p>
+        <p class="lang-en">
+          For questions about this policy, please contact:<br>
+          <!-- CONTACT_EMAIL: Replace with the live support address before publishing. -->
+          Email: <a href="mailto:support@gramaq.com">support@gramaq.com</a><br>
+          Last updated: January 2027
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <a class="lang-ja" href="index.html">TriWord サポート</a>
+    <a class="lang-en" href="index.html">TriWord Support</a>
+    <p>© 2027 TriWord / Gramaq</p>
+  </footer>
+
+  <script>
+    (function () {
+      var storageKey = "triword-site-lang";
+
+      function detectLanguage() {
+        try {
+          var saved = localStorage.getItem(storageKey);
+          if (saved === "ja" || saved === "en") return saved;
+        } catch (e) {}
+        var nav = (navigator.language || navigator.userLanguage || "ja").toLowerCase();
+        if (nav.indexOf("ja") === 0) return "ja";
+        if (nav.indexOf("en") === 0) return "en";
+        return "ja";
+      }
+
+      function applyLanguage(lang) {
+        document.documentElement.lang = lang;
+        document.documentElement.setAttribute("data-lang", lang);
+        document.title = lang === "en" ? "Privacy Policy — TriWord" : "プライバシーポリシー — TriWord";
+        var buttons = document.querySelectorAll("[data-set-lang]");
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-set-lang") === lang ? "true" : "false");
+        }
+        try { localStorage.setItem(storageKey, lang); } catch (e) {}
+      }
+
+      applyLanguage(detectLanguage());
+
+      document.querySelector(".lang-toggle").addEventListener("click", function (event) {
+        var button = event.target.closest("[data-set-lang]");
+        if (!button) return;
+        applyLanguage(button.getAttribute("data-set-lang"));
+      });
+    })();
+  </script>
+</body>
+</html>
