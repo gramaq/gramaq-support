@@ -278,6 +278,27 @@
       border: 1px solid rgba(212, 175, 55, 0.22);
     }
 
+    .faq {
+      margin-top: 18px;
+    }
+
+    .faq h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      color: var(--ink);
+    }
+
+    .faq dt {
+      margin-top: 10px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .faq dd {
+      margin: 4px 0 0;
+      color: var(--muted);
+    }
+
     .tip {
       text-align: center;
       padding: 32px 24px;
@@ -489,6 +510,18 @@
           <p class="lang-ja">アカウント登録は不要です。広告も課金による機能解放もなく、すべての機能を無料でお使いいただけます。</p>
           <p class="lang-en">No account is required. There are no ads and no paid unlocks. Every feature is available at no charge.</p>
         </article>
+        <article class="card">
+          <h3 class="lang-ja" lang="ja">344,798件のオフライン相互参照</h3>
+          <h3 class="lang-en" lang="en">344,798 Offline Cross-References</h3>
+          <p class="lang-ja" lang="ja">29,363 節に紐づく計 344,798 件の相互参照データをアプリ内に収録。節をタップしてアクションシートから相互参照を選ぶと、関連箇所や並行記事をすぐ開けます。続けてジャンプしても履歴が積まれ、「← 元の書名 章:節 に戻る」ピルから1つずつ戻れます。</p>
+          <p class="lang-en" lang="en">Explore 344,798 bundled cross-reference links keyed to 29,363 verses. Tap a verse to open the action sheet, choose a cross-reference to jump to related or parallel passages, and step back one passage at a time with the back pill as jumps stack.</p>
+        </article>
+        <article class="card">
+          <h3 class="lang-ja" lang="ja">起動直後から軽快な操作感</h3>
+          <h3 class="lang-en" lang="en">Fast, Responsive Verse Lookup</h3>
+          <p class="lang-ja" lang="ja">相互参照データや KJV イタリック情報をバックグラウンドで先読みしてメモリ上に保持。口語訳・文語訳・KJV の単独表示や任意の2訳ペア表示、日本語単独表示での縦書き・横書き・ふりがな・段落モード、Light / Dark / Sepia の各テーマでも、節タップやハイライト切り替えのたびに章全体を作り直しません。</p>
+          <p class="lang-en" lang="en">Cross-reference and KJV italics tables are preloaded in the background and kept in memory. Verse taps and highlight changes no longer rebuild the whole chapter across Kougo, Bungo, or KJV single reading, any two-translation pair, single-translation Japanese vertical or horizontal layout, furigana, paragraph mode, and Light, Dark, and Sepia themes.</p>
+        </article>
       </div>
     </section>
 
@@ -497,22 +530,50 @@
       <h2 class="lang-ja">サポート・お問い合わせ</h2>
       <h2 class="lang-en">Support</h2>
       <div class="panel">
-        <p class="lead lang-ja">はじめてお使いになる方向けの、簡単な操作ガイドです。</p>
-        <p class="lead lang-en">A short guide for first-time readers.</p>
-        <ol class="guide lang-ja">
-          <li>下部の「聖書」タブで書巻と章を選び、本文を読み進めます。左右のスワイプでも章を移動できます。</li>
-          <li>設定から表示モード、主たる訳、対訳、文字サイズ、ルビを変更できます。縦書きは日本語単一表示（口語訳・文語訳）のみ対応し、KJV単独表示と対訳表示は横書きです。</li>
-          <li>節をタップすると、ハイライト、しおり、メモ、朗読などの操作メニューが開きます。</li>
-          <li>「検索」ではキーワードまたは「ヨハネ 3:16」のような参照で該当箇所へ移動できます。</li>
-          <li>「通読」では今日の箇所、読書プラン、これまでの読了記録を確認できます。</li>
+        <p class="lead lang-ja" lang="ja">5つのタブ（読む / 検索 / しおり / 通読 / 設定）ごとの基本操作と便利な使い方です。</p>
+        <p class="lead lang-en" lang="en">A walkthrough of the five tabs (Read, Search, Bookmarks, Plans, and Settings) and everyday reading tips.</p>
+        <ol class="guide lang-ja" lang="ja">
+          <li><strong>本文を読む・訳を比べる（読むタブ）</strong><br>
+            口語訳・文語訳・KJV の単独表示と、任意の2訳の対訳表示を切り替えられます。日本語単独表示では縦書きと横書き、ふりがな、段落モードを選べます。配色は Light / Dark / Sepia から選べます。左右のスワイプでも章を移動できます。</li>
+          <li><strong>相互参照をたどって元の節に戻る</strong><br>
+            節をタップするとアクションシートが開きます。相互参照を選ぶと関連箇所へ移動し、該当節がハイライトされます。続けてジャンプすると履歴が積まれ、戻るピル（例：「← ローマ 5:8 に戻る」「← ヨハネ 3:16 に戻る」）で1つずつ戻れます。次の章など別の章へ移ると、戻るピルは自動で消えます。</li>
+          <li><strong>書名・章・節やキーワードで探す（検索タブ）</strong><br>
+            読みたい箇所へ直接ジャンプしたいときは検索タブを使います。検索結果からの移動では、相互参照用の戻るピルは表示されません。</li>
+          <li><strong>節を保存する・通読を続ける（しおり / 通読タブ）</strong><br>
+            繰り返し開く節はしおりタブに保存しておくとすぐ呼び出せます。日々の読書ペース管理には通読タブを使います。</li>
+          <li><strong>表示・音声の調整とバックアップ（設定タブ）</strong><br>
+            表示や音声に関する設定は設定タブにまとまっています。バックアップの書き出しは、必要なときに設定タブから手動で実行します。通常の閲覧やスクロール中にバックアップ用データが読み出されたり書き出されたりすることはありません。</li>
         </ol>
-        <ol class="guide lang-en">
-          <li>Open the Read tab, choose a book and chapter, then read. Swipe left or right to move between chapters.</li>
-          <li>In Settings, change display mode, primary translation, parallel text, type size, and ruby. Vertical layout is available for single-translation Japanese reading (horizontal layout for KJV-only and bilingual views).</li>
-          <li>Tap a verse to highlight it, add a bookmark, write a note, or start audio reading.</li>
-          <li>Use Search for keywords or references such as John 3:16.</li>
-          <li>The Plans tab shows today’s passage, available plans, and your progress.</li>
+        <ol class="guide lang-en" lang="en">
+          <li><strong>Read and compare translations</strong><br>
+            Open the Read tab to read Kougo, Bungo, or KJV alone, or any two-translation pair. Single-translation Japanese reading supports vertical and horizontal layout, furigana, and paragraph mode. Choose Light, Dark, or Sepia. Swipe left or right to move between chapters.</li>
+          <li><strong>Follow cross-references and step back</strong><br>
+            Tap a verse to open the action sheet. Choose a cross-reference to jump to the related passage with the target verse highlighted. Repeated jumps stack, so the back pill steps back one passage at a time (for example, John 15:13 → Romans 5:8 → John 3:16). Moving to another chapter clears the back pill automatically.</li>
+          <li><strong>Jump straight to a passage</strong><br>
+            Use the Search tab to look up keywords or jump directly to a book, chapter, and verse. Direct jumps from Search do not show the cross-reference back pill.</li>
+          <li><strong>Save verses and keep a reading plan</strong><br>
+            Store passages you revisit often in the Bookmarks tab. The Plans tab helps you keep track of your daily reading schedule.</li>
+          <li><strong>Adjust settings and export backups</strong><br>
+            Display and audio options live in the Settings tab. Run backup export from Settings whenever you want a copy of your data. Backups are not read or encoded during reading or scrolling.</li>
         </ol>
+        <div class="faq lang-ja" lang="ja">
+          <h3>よくある質問</h3>
+          <dl>
+            <dt>戻るピルが表示されないのはなぜですか？</dt>
+            <dd>戻るピルは相互参照から移動したときだけ表示されます。検索タブからの直接ジャンプ後や、別の章へ移動したあとは表示されません。</dd>
+            <dt>バックアップはいつ書き出されますか？</dt>
+            <dd>通常の閲覧やスクロール中にバックアップが書き出されることはありません。外部ファイルとして残したいときに、設定タブから export を実行してください。</dd>
+          </dl>
+        </div>
+        <div class="faq lang-en" lang="en">
+          <h3>FAQ</h3>
+          <dl>
+            <dt>Why isn't the back pill visible?</dt>
+            <dd>The back pill only appears after jumping through a cross-reference. It stays hidden after direct jumps from the Search tab and clears once you move to another chapter.</dd>
+            <dt>When are backup files exported?</dt>
+            <dd>Backups are not read or encoded while reading or scrolling. Run export in the Settings tab whenever you want to save a backup.</dd>
+          </dl>
+        </div>
 
         <div class="contact">
           <p class="lang-ja"><strong>お問い合わせ</strong><br>
