@@ -178,6 +178,34 @@
 
     .lead { color: var(--muted); margin-top: 0; }
 
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .gallery figure {
+      margin: 0;
+    }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 22px;
+      border: 1px solid rgba(153, 122, 40, 0.18);
+      box-shadow: var(--shadow);
+      background: var(--cream-card);
+    }
+
+    .gallery figcaption {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
     .features {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -265,6 +293,12 @@
 
     @media (max-width: 760px) {
       .hero-copy .sp-only { display: inline; }
+      .gallery {
+        grid-template-columns: 1fr;
+        max-width: 360px;
+        margin: 0 auto;
+        gap: 28px;
+      }
     }
 
     @media (max-width: 640px) {
@@ -297,6 +331,28 @@
   </div>
 
   <main>
+    <section id="screenshots">
+      <h2 class="lang-ja">スクリーンショット</h2>
+      <h2 class="lang-en">Screenshots</h2>
+      <div class="gallery">
+        <figure>
+          <img src="screenshots/ja_iphone_01.webp" width="720" height="1565" alt="口語訳のヨハネによる福音書3章を縦書きとふりがなで表示した画面" data-alt-ja="口語訳のヨハネによる福音書3章を縦書きとふりがなで表示した画面" data-alt-en="Japanese Colloquial John 3 in vertical layout with Furigana">
+          <figcaption class="lang-ja">縦書きとふりがな</figcaption>
+          <figcaption class="lang-en">Vertical layout with Furigana</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/ja_iphone_02.webp" width="720" height="1565" alt="口語訳の詩篇23篇を段落モードとふりがなで表示した画面" data-alt-ja="口語訳の詩篇23篇を段落モードとふりがなで表示した画面" data-alt-en="Japanese Colloquial Psalm 23 in paragraph mode with Furigana">
+          <figcaption class="lang-ja">段落モード</figcaption>
+          <figcaption class="lang-en">Paragraph mode</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/en_iphone_03.webp" width="720" height="1565" alt="KJVと口語訳を並べた詩篇23篇の対訳表示" data-alt-ja="KJVと口語訳を並べた詩篇23篇の対訳表示" data-alt-en="Psalm 23 shown side by side in KJV and Japanese Colloquial">
+          <figcaption class="lang-ja">KJVと口語訳の対訳</figcaption>
+          <figcaption class="lang-en">KJV and Kougo parallel view</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section id="features">
       <h2 class="lang-ja">主な特徴</h2>
       <h2 class="lang-en">Key Features</h2>
@@ -320,6 +376,12 @@
           <h3 class="lang-en">Vertical Layout &amp; Furigana</h3>
           <p class="lang-ja">日本語単一表示（口語訳・文語訳）のみ縦書きに対応しています。KJV単独表示と対訳表示は横書きです。口語訳・文語訳には紙面に近いふりがな（ルビ）を表示でき、漢字の読みを追いながら日本語の本文を学べます。</p>
           <p class="lang-en">Vertical layout for single-translation Japanese reading (horizontal layout for KJV-only and bilingual views). Full Furigana on Kougo and Bungo helps learners read kanji in context, and ruby can be turned off.</p>
+        </article>
+        <article class="card">
+          <h3 class="lang-ja">紙の聖書に近い段落モード</h3>
+          <h3 class="lang-en">Reader-Style Paragraph Mode</h3>
+          <p class="lang-ja">節ごとに改行せず文章の流れのまま読める段落表示に対応しています。印刷された聖書のように、物語や書簡の文脈を途切れさせず静かに通読できます。</p>
+          <p class="lang-en">Read chapters as flowing paragraphs rather than line-by-line verses, echoing printed reader's Bibles for uninterrupted reading of narrative and epistles.</p>
         </article>
         <article class="card">
           <h3 class="lang-ja">KJV翻訳者補足語のイタリック表示</h3>
@@ -433,6 +495,10 @@
         var buttons = document.querySelectorAll("[data-set-lang]");
         for (var i = 0; i < buttons.length; i++) {
           buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-set-lang") === lang ? "true" : "false");
+        }
+        var shots = document.querySelectorAll("[data-alt-ja][data-alt-en]");
+        for (var j = 0; j < shots.length; j++) {
+          shots[j].setAttribute("alt", shots[j].getAttribute(lang === "en" ? "data-alt-en" : "data-alt-ja"));
         }
         try { localStorage.setItem(storageKey, lang); } catch (e) {}
       }
