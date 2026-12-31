@@ -39,6 +39,7 @@
     html[data-lang="en"] .lang-en { display: revert !important; }
     html[data-lang="en"] a.btn.lang-en { display: inline-block !important; }
     html[data-lang="en"] a.app-store.lang-en { display: inline-flex !important; }
+    html[data-lang="en"] .jump-nav a.lang-en { display: inline-flex !important; }
 
     .site-header {
       position: sticky;
@@ -159,7 +160,41 @@
       padding: 42px 0 24px;
     }
 
-    section { margin-bottom: 48px; }
+    section { margin-bottom: 48px; scroll-margin-top: 84px; }
+
+    .jump-nav {
+      margin: 0 0 36px;
+    }
+
+    .jump-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .jump-nav a {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--cream-card);
+      color: var(--gold-deep);
+      border: 1px solid var(--line);
+      font-size: 0.92rem;
+      font-weight: 650;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .jump-nav a:hover,
+    .jump-nav a:focus-visible {
+      background: var(--gold-soft);
+      color: var(--obsidian);
+    }
 
     h2 {
       margin: 0 0 18px;
@@ -408,6 +443,7 @@
       .panel, .tip { padding: 22px 18px; }
       .lang-toggle button { padding: 7px 11px; font-size: 0.8rem; }
       .app-store { width: 100%; max-width: 100%; box-sizing: border-box; justify-content: center; }
+      .jump-nav a { padding: 8px 12px; }
     }
   </style>
 </head>
@@ -432,6 +468,31 @@
   </div>
 
   <main>
+    <nav class="jump-nav" aria-label="ページ内の目次">
+      <ul>
+        <li>
+          <a class="lang-ja" lang="ja" href="#screenshots">スクリーンショット</a>
+          <a class="lang-en" lang="en" href="#screenshots">Screenshots</a>
+        </li>
+        <li>
+          <a class="lang-ja" lang="ja" href="#features">主な特徴</a>
+          <a class="lang-en" lang="en" href="#features">Key Features</a>
+        </li>
+        <li>
+          <a class="lang-ja" lang="ja" href="#support">サポート・お問い合わせ</a>
+          <a class="lang-en" lang="en" href="#support">Support</a>
+        </li>
+        <li>
+          <a class="lang-ja" lang="ja" href="#tip">開発を応援する</a>
+          <a class="lang-en" lang="en" href="#tip">Support the Developer</a>
+        </li>
+        <li>
+          <a class="lang-ja" lang="ja" href="privacy.html">プライバシーポリシー</a>
+          <a class="lang-en" lang="en" href="privacy.html">Privacy Policy</a>
+        </li>
+      </ul>
+    </nav>
+
     <section class="download" id="download">
       <h2 class="lang-ja" lang="ja">App Store でダウンロード</h2>
       <h2 class="lang-en" lang="en">Download on the App Store</h2>
