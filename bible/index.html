@@ -206,6 +206,32 @@
       text-align: center;
     }
 
+    .ipad-showcase {
+      max-width: 820px;
+      margin: 36px auto 0;
+    }
+
+    .ipad-showcase figure {
+      margin: 0;
+    }
+
+    .ipad-showcase img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 22px;
+      border: 1px solid rgba(153, 122, 40, 0.18);
+      box-shadow: var(--shadow);
+      background: var(--cream-card);
+    }
+
+    .ipad-showcase figcaption {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
     .features {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -388,6 +414,18 @@
             <figcaption>KJV and Kougo parallel view</figcaption>
           </figure>
         </div>
+      </div>
+      <div class="ipad-showcase lang-ja">
+        <figure>
+          <img src="screenshots/ja_ipad_03.webp" width="1200" height="1600" alt="iPadの2カラム対訳表示で、口語訳とKJVを並べた創世記1章">
+          <figcaption>iPad での 2 カラム対訳表示。見出しの並び順も左右カラムと一致します</figcaption>
+        </figure>
+      </div>
+      <div class="ipad-showcase lang-en">
+        <figure>
+          <img src="screenshots/en_ipad_03.webp" width="1200" height="1600" alt="Two-column iPad parallel reading of Psalm 23 in KJV and Japanese Colloquial">
+          <figcaption>Two-column parallel reading on iPad, with bilingual headers matching column order.</figcaption>
+        </figure>
       </div>
     </section>
 
