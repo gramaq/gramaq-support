@@ -153,7 +153,7 @@
     .hero-copy .sp-only { display: none; }
 
     main {
-      width: min(980px, calc(100% - 36px));
+      width: min(1180px, calc(100% - 36px));
       margin: 0 auto;
       padding: 42px 0 24px;
     }
@@ -180,8 +180,8 @@
 
     .gallery {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
       align-items: start;
     }
 
@@ -291,6 +291,13 @@
     .site-footer a { color: var(--gold-soft); }
     .site-footer p { margin: 8px 0 0; font-size: 0.92rem; }
 
+    @media (max-width: 1100px) {
+      .gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
     @media (max-width: 760px) {
       .hero-copy .sp-only { display: inline; }
       .gallery {
@@ -334,30 +341,61 @@
     <section id="screenshots">
       <h2 class="lang-ja">スクリーンショット</h2>
       <h2 class="lang-en">Screenshots</h2>
-      <div class="gallery">
-        <figure>
-          <img src="screenshots/ja_iphone_01.webp" width="720" height="1565" alt="口語訳のヨハネによる福音書3章を縦書きとふりがなで表示した画面" data-alt-ja="口語訳のヨハネによる福音書3章を縦書きとふりがなで表示した画面" data-alt-en="Japanese Colloquial John 3 in vertical layout with Furigana">
-          <figcaption class="lang-ja">縦書きとふりがな</figcaption>
-          <figcaption class="lang-en">Vertical layout with Furigana</figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/ja_iphone_02.webp" width="720" height="1565" alt="口語訳の詩篇23篇を段落モードとふりがなで表示した画面" data-alt-ja="口語訳の詩篇23篇を段落モードとふりがなで表示した画面" data-alt-en="Japanese Colloquial Psalm 23 in paragraph mode with Furigana">
-          <figcaption class="lang-ja">段落モード</figcaption>
-          <figcaption class="lang-en">Paragraph mode</figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/en_iphone_03.webp" width="720" height="1565" alt="KJVと口語訳を並べた詩篇23篇の対訳表示" data-alt-ja="KJVと口語訳を並べた詩篇23篇の対訳表示" data-alt-en="Psalm 23 shown side by side in KJV and Japanese Colloquial">
-          <figcaption class="lang-ja">KJVと口語訳の対訳</figcaption>
-          <figcaption class="lang-en">KJV and Kougo parallel view</figcaption>
-        </figure>
+      <div class="lang-ja">
+        <div class="gallery">
+          <figure>
+            <img src="screenshots/ja_iphone_01.webp" width="720" height="1565" alt="日本語単一表示で縦書きとルビを付けたヨハネによる福音書3章">
+            <figcaption>縦書きとルビ</figcaption>
+          </figure>
+          <figure>
+            <img src="screenshots/ja_iphone_02.webp" width="720" height="1565" alt="口語訳の段落モードで連続表示したヨハネによる福音書3章">
+            <figcaption>段落モード</figcaption>
+          </figure>
+          <figure>
+            <img src="screenshots/en_iphone_02.webp" width="720" height="1565" alt="英語オンリーのKJV単独表示で、段落モードと補足語イタリックを付けたローマ人への手紙8章">
+            <figcaption>英語オンリー</figcaption>
+          </figure>
+          <figure>
+            <img src="screenshots/en_iphone_03.webp" width="720" height="1565" alt="KJVと口語訳を並べた詩篇23篇の対訳表示">
+            <figcaption>KJVと口語訳の対訳</figcaption>
+          </figure>
+          <figure>
+            <img src="screenshots/ja_iphone_04.webp" width="720" height="1565" alt="ダークモードで表示した日本語の検索結果">
+            <figcaption>ダークモード</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="lang-en">
+        <div class="gallery">
+          <figure>
+            <img src="screenshots/en_iphone_01.webp" width="720" height="1565" alt="KJV-only Psalm 23 with translator-supplied italics">
+            <figcaption>KJV Psalm 23</figcaption>
+          </figure>
+          <figure>
+            <img src="screenshots/en_iphone_02.webp" width="720" height="1565" alt="KJV-only Romans 8 in paragraph mode with translator-supplied italics">
+            <figcaption>Paragraph mode</figcaption>
+          </figure>
+          <figure>
+            <img src="screenshots/en_iphone_04.webp" width="720" height="1565" alt="KJV-only Psalm 23 in Dark theme">
+            <figcaption>Dark mode</figcaption>
+          </figure>
+          <figure>
+            <img src="screenshots/en_iphone_05.webp" width="720" height="1565" alt="English Settings screen in KJV-only mode">
+            <figcaption>English Settings</figcaption>
+          </figure>
+          <figure>
+            <img src="screenshots/en_iphone_03.webp" width="720" height="1565" alt="Psalm 23 shown side by side in KJV and Japanese Colloquial">
+            <figcaption>KJV and Kougo parallel view</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
     <section id="features">
       <h2 class="lang-ja">主な特徴</h2>
       <h2 class="lang-en">Key Features</h2>
-      <p class="lead lang-ja">静かに読み、比べ、書き留めるための機能に加え、KJVとの対照・ふりがな・口語訳朗読音声によって、日本語学習者にも深く学べる構成です。口語訳の朗読音声は新約聖書・詩篇・箴言のみ収録（その他の旧約各書はテキスト表示に対応）です。</p>
-      <p class="lead lang-en">Compare Japanese with KJV, follow Furigana, and listen offline—useful for devotion and for Japanese language learners. Japanese Colloquial audio covers the New Testament, Psalms, and Proverbs (other Old Testament books are available as text).</p>
+      <p class="lead lang-ja">静かに読み、比べ、書き留めるための機能に加え、KJVとの対照・ふりがな・口語訳朗読音声によって、日本語学習者にも深く学べる構成です。口語訳の朗読音声は新約聖書・詩篇・箴言のみ収録（その他の旧約各書はテキスト表示に対応）です。ライト・セピア・ダークの3テーマに対応し、昼間の通読から夜の読書まで目にやさしい配色を選べます。</p>
+      <p class="lead lang-en">Compare Japanese with KJV, follow Furigana, and listen offline—useful for devotion and for Japanese language learners. Japanese Colloquial audio covers the New Testament, Psalms, and Proverbs (other Old Testament books are available as text). Choose from Light, Sepia, and Dark themes for comfortable reading day or night.</p>
       <div class="features">
         <article class="card">
           <h3 class="lang-ja">KJV単独表示では100%英語UIに対応</h3>
