@@ -307,6 +307,24 @@
 
     ol.guide li, ul.plain li { margin: 0.45rem 0; }
 
+    .source-texts p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .source-texts p + p,
+    .source-texts ul + p {
+      margin-top: 14px;
+    }
+
+    .source-texts ul {
+      margin: 12px 0 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+    }
+
+    .source-texts li { margin: 0.4rem 0; }
+
     .contact {
       margin-top: 18px;
       padding: 16px 18px;
@@ -481,6 +499,10 @@
         <li>
           <a class="lang-ja" lang="ja" href="#features">主な特徴</a>
           <a class="lang-en" lang="en" href="#features">Key Features</a>
+        </li>
+        <li>
+          <a class="lang-ja" lang="ja" href="#source-texts">底本について</a>
+          <a class="lang-en" lang="en" href="#source-texts">About the Source Texts</a>
         </li>
         <li>
           <a class="lang-ja" lang="ja" href="#support">サポート・お問い合わせ</a>
@@ -692,6 +714,31 @@
           <p class="lang-ja">アカウント登録は不要です。広告も課金による機能解放もなく、すべての機能を無料でお使いいただけます。</p>
           <p class="lang-en">No account is required. There are no ads and no paid unlocks. Every feature is available at no charge.</p>
         </article>
+      </div>
+    </section>
+
+    <section id="source-texts">
+      <h2 class="lang-ja" lang="ja">底本について</h2>
+      <h2 class="lang-en" lang="en">About the Source Texts</h2>
+      <div class="panel source-texts">
+        <div class="lang-ja" lang="ja">
+          <p>本アプリでは、著作権保護期間が満了した以下の原典テキストを底本として収録しています。</p>
+          <ul>
+            <li>口語訳聖書（1954年新約／1955年旧約 初版）</li>
+            <li>文語訳聖書（明治元訳／大正改訳）</li>
+            <li>King James Version（KJV）</li>
+          </ul>
+          <p>歴史的・原典資料としての忠実性を保つため、いずれも翻訳当時の表現をそのまま掲載しており、後年の語句訂正等は行っておりません。あらかじめご了承ください。</p>
+        </div>
+        <div class="lang-en" lang="en">
+          <p>This app includes the following public domain Bible translations whose copyright protection terms have expired:</p>
+          <ul>
+            <li>Colloquial Japanese Version (Kōgo-yaku) — 1954 New Testament / 1955 Old Testament First Edition</li>
+            <li>Literary Japanese Version (Bungo-yaku) — Meiji Version / Taisho Revised Version</li>
+            <li>King James Version (KJV)</li>
+          </ul>
+          <p>To preserve historical accuracy and fidelity to the original editions, all texts are presented in their original wording from the time of translation without subsequent textual revisions. Thank you for your understanding.</p>
+        </div>
       </div>
     </section>
 
