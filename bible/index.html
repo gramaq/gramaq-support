@@ -40,6 +40,7 @@
     html[data-lang="en"] a.btn.lang-en { display: inline-block !important; }
     html[data-lang="en"] a.app-store.lang-en { display: inline-flex !important; }
     html[data-lang="en"] .jump-nav a.lang-en { display: inline-flex !important; }
+    html[data-lang="en"] #screenshots .lang-en { display: block !important; }
 
     .site-header {
       position: sticky;
@@ -232,17 +233,20 @@
     .gallery figure {
       flex: 0 0 auto;
       width: min(220px, 68vw);
+      max-width: min(220px, 68vw);
       margin: 0;
       scroll-snap-align: start;
     }
 
     .gallery figure.shot-ipad {
       width: min(420px, 86vw);
+      max-width: min(420px, 86vw);
     }
 
     .gallery img {
       display: block;
       width: 100%;
+      max-width: 100%;
       height: auto;
       border-radius: 22px;
       border: 1px solid rgba(153, 122, 40, 0.18);
@@ -498,9 +502,11 @@
       .hero-copy .sp-only { display: inline; }
       .gallery figure {
         width: min(240px, 78vw);
+        max-width: min(240px, 78vw);
       }
       .gallery figure.shot-ipad {
         width: min(340px, 88vw);
+        max-width: min(340px, 88vw);
       }
     }
 
