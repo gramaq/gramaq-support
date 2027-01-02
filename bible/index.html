@@ -274,13 +274,31 @@
       gap: 16px;
     }
 
+    .features.features-six {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+    }
+
     .card {
       background: var(--cream-card);
       border: 1px solid rgba(153, 122, 40, 0.16);
       border-radius: 18px;
       padding: 20px 20px 18px;
       box-shadow: var(--shadow);
+      height: 100%;
     }
+
+    .type-notes {
+      margin: 0 0 18px;
+    }
+
+    .type-notes ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+    }
+
+    .type-notes li { margin: 0.45rem 0; }
 
     .card h3 {
       margin: 0 0 8px;
@@ -486,6 +504,7 @@
       .lang-toggle button { padding: 7px 11px; font-size: 0.8rem; }
       .app-store { width: 100%; max-width: 100%; box-sizing: border-box; justify-content: center; }
       .jump-nav a { padding: 8px 12px; }
+      .features.features-six { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -636,82 +655,54 @@
       <h2 class="lang-en">Key Features</h2>
       <p class="lead lang-ja">全14訳から好きな2訳を並べて比較できます（単一表示・2列対照〔iPad使用時〕・上下対照〔iPhone縦画面〕）。ライト・セピア・ダークの3テーマに対応し、昼間の通読から夜の読書まで目にやさしい配色を選べます。</p>
       <p class="lead lang-en">Pair any two of the 14 editions in a parallel view (2 columns on iPad, stacked on iPhone). Choose from Light, Sepia, and Dark themes for comfortable reading day or night.</p>
-      <div class="features">
+      <div class="panel type-notes">
+        <ul class="lang-ja" lang="ja">
+          <li><strong>CJK（日本語・中国語繁体/簡体・韓国語）</strong>：明朝（Mincho/Songti/Myungjo）とゴシック（Gothic/PingFang/SD Gothic Neo）の2書体切り替え。</li>
+          <li><strong>欧文・ギリシャ語・ヘブライ語</strong>：全言語で変化する3書体（Classic Serif / Standard Serif / Modern Sans）切り替え。</li>
+          <li><strong>文字サイズ・行間</strong>：東アジア・欧文ギリシャ語・ヘブライ語の3グループで独立して調整・保存可能（ヘブライ語の母音記号・アクセント記号も重ならず綺麗に描画）。</li>
+        </ul>
+        <ul class="lang-en" lang="en">
+          <li><strong>CJK (Japanese, Traditional/Simplified Chinese, Korean)</strong>: switch between Mincho (Mincho/Songti/Myungjo) and Gothic (Gothic/PingFang/SD Gothic Neo).</li>
+          <li><strong>Latin, Greek, and Hebrew</strong>: switch among three typefaces used across these languages (Classic Serif / Standard Serif / Modern Sans).</li>
+          <li><strong>Text size and line spacing</strong>: independently adjustable and saved for three groups—East Asian, Latin/Greek, and Hebrew (Hebrew vowel points and accents render cleanly without overlapping).</li>
+        </ul>
+      </div>
+      <div class="features features-six">
         <article class="card">
-          <h3 class="lang-ja">KJV単独表示では100%英語UIに対応</h3>
-          <h3 class="lang-en">100% English UI in KJV-Only Mode</h3>
-          <p class="lang-ja">KJVの単独表示を選ぶと、タブや章送り、メモ、検索、設定までアプリ全体が自然な英語UIに切り替わります。日本語を読まない方にも、広告なしの普段使いKJV聖書アプリとして快適にお使いいただけます。</p>
-          <p class="lang-en">Choose KJV alone and the entire app switches to clean, natural English—including tabs (Read, Search, Bookmarks, Plans, Settings), chapter navigation, notes, and standard references like Psalm 23 and John 3:16. Ready as a distraction-free daily KJV Bible app even if you read no Japanese.</p>
+          <h3 class="lang-ja">全14訳を完全オフライン収録</h3>
+          <h3 class="lang-en">14 Editions Fully Offline</h3>
+          <p class="lang-ja">旧約ヘブライ語・新約ギリシャ語の原典から、日本語・英語・中国語・韓国語・ラテン語・欧州古典訳まで、通信不要でいつでも即座に開けます。</p>
+          <p class="lang-en">Access Hebrew (WLC), Greek (TR), Latin Vulgate, KJV, Japanese, Chinese (1919), Korean, and classic European Bibles anytime without an internet connection.</p>
         </article>
         <article class="card">
-          <h3 class="lang-ja">14訳の対照表示</h3>
-          <h3 class="lang-en">Fourteen-Edition Parallel View</h3>
-          <p class="lang-ja">全14訳を単独表示、または好きな2訳を並べて比較できます。単一表示、2列対照（iPad使用時）、上下対照（iPhone縦画面）に対応しています。</p>
-          <p class="lang-en">Read any of the 14 editions alone, or compare any two together. Parallel view uses 2 columns on iPad and a stacked layout on iPhone.</p>
+          <h3 class="lang-ja">2訳を並べる快適な対照読書</h3>
+          <h3 class="lang-en">Flexible Parallel Comparison</h3>
+          <p class="lang-ja">全14訳から好きな2つを選び、iPadでは2列対照、iPhoneでは上下対照で並列比較。段落連続表示や相互参照ジャンプにも対応しています。</p>
+          <p class="lang-en">Compare any two editions side by side in a 2-column view on iPad or stacked view on iPhone, complete with continuous paragraph mode and cross-references.</p>
         </article>
         <article class="card">
-          <h3 class="lang-ja">本格縦書き組版と紙面ルビ</h3>
-          <h3 class="lang-en">Vertical Layout &amp; Furigana</h3>
-          <p class="lang-ja">日本語単一表示（口語訳・文語訳）と繁體和合本の単一表示で縦書きに対応しています。対訳表示は横書きです。口語訳・文語訳には紙面に近いふりがな（ルビ）を表示でき、漢字の読みを追いながら日本語の本文を学べます。ヘブライ語（WLC）は右横書きです。</p>
-          <p class="lang-en">Vertical layout is available for single-translation Japanese reading and Traditional Chinese Union Version. Parallel view stays horizontal. Full Furigana on Kougo and Bungo helps learners read kanji in context, and ruby can be turned off. Biblical Hebrew (WLC) reads right to left.</p>
+          <h3 class="lang-ja">縦書き・ルビ・右横書き最適化</h3>
+          <h3 class="lang-en">Authentic Script Layouts</h3>
+          <p class="lang-ja">日本語2訳と中国語繁体字の縦書き表示・ルビ切り替えに加え、ヘブライ語原典の右横書き（RTL）と右開きページ送りにも忠実に対応します。</p>
+          <p class="lang-en">Enjoy vertical reading with ruby furigana for Japanese and Traditional Chinese, alongside right-to-left (RTL) layout and right-bound paging for Hebrew.</p>
         </article>
         <article class="card">
-          <h3 class="lang-ja">紙の聖書に近い段落モード</h3>
-          <h3 class="lang-en">Reader-Style Paragraph Mode</h3>
-          <p class="lang-ja">節ごとに改行せず文章の流れのまま読める段落表示に対応しています。印刷された聖書のように、物語や書簡の文脈を途切れさせず静かに通読できます。</p>
-          <p class="lang-en">Read chapters as flowing paragraphs rather than line-by-line verses, echoing printed reader's Bibles for uninterrupted reading of narrative and epistles.</p>
+          <h3 class="lang-ja">言語特性に合わせた書体と余白</h3>
+          <h3 class="lang-en">Tailored Typography &amp; Spacing</h3>
+          <p class="lang-ja">CJKは明朝・ゴシックの2書体、欧文・古典語は3書体から選択可能。文字サイズと行間は東アジア・欧文ギリシャ語・ヘブライ語の3群で個別調整できます。</p>
+          <p class="lang-en">Switch between Mincho/Gothic for CJK and three classic/modern fonts for Latin, Greek, and Hebrew, with independent size and line spacing across three groups.</p>
         </article>
         <article class="card">
-          <h3 class="lang-ja">KJV翻訳者補足語のイタリック表示</h3>
-          <h3 class="lang-en">KJV Translator-Supplied Italics</h3>
-          <p class="lang-ja">KJV の翻訳者補足語をイタリック体で表示（全9書体で真の斜体に対応）します。</p>
-          <p class="lang-en">Translator-supplied words in KJV rendered in true italics across all nine fonts.</p>
+          <h3 class="lang-ja">12言語UI ＆ システム読み上げ</h3>
+          <h3 class="lang-en">12-Language UI &amp; Speech Playback</h3>
+          <p class="lang-ja">メニューや設定は収録聖書に準じた全12言語UIに対応。iOS音声合成による全14訳の章連続読み上げや対訳交互再生、端末内ボイス選択も備えています。</p>
+          <p class="lang-en">Navigate in 12 interface languages and listen to any edition with built-in iOS text-to-speech, supporting continuous playback, alternating mode, and voice selection.</p>
         </article>
         <article class="card">
-          <h3 class="lang-ja" lang="ja">KJV イエスの言葉の赤字表示（選択式）</h3>
-          <h3 class="lang-en" lang="en">Optional Red-Letter Words of Jesus (KJV)</h3>
-          <p class="lang-ja" lang="ja">設定からオン・オフを切り替え、KJV におけるイエスの言葉（2,028節・2,038箇所）を赤字で表示できます。翻訳者補足語のイタリック表示とも併用でき、Light / Sepia / Dark の各テーマに合わせた落ち着いた色合いで読めます。既定はオフです。</p>
-          <p class="lang-en" lang="en">Toggle Words of Jesus in red on or off in Settings across 2,028 KJV verses (2,038 spans). Composes cleanly with translator-supplied italics and uses calm tones tuned for Light, Sepia, and Dark themes. Off by default.</p>
-        </article>
-        <article class="card">
-          <h3 class="lang-ja">Apple Pencil手書きメモ</h3>
-          <h3 class="lang-en">Apple Pencil handwritten notes</h3>
-          <p class="lang-ja">節ごとに文字メモと手書きメモを残せます。iPadでは Apple Pencil で書き込み、あとからしおりタブで見返せます。</p>
-          <p class="lang-en">Each verse can hold typed notes and handwriting. On iPad you can write with Apple Pencil, then review notes later from the Bookmarks tab.</p>
-        </article>
-        <article class="card">
-          <h3 class="lang-ja">コンコルダンス検索</h3>
-          <h3 class="lang-en">Concordance search</h3>
-          <p class="lang-ja">キーワード検索に加え、「ヨハネ 3:16」「John 3:16」のような参照ジャンプにも対応しています。訳や旧新約で結果を絞り込めます。</p>
-          <p class="lang-en">Search by keyword, or jump by reference such as “John 3:16” or 「ヨハネ 3:16」. Results can be filtered by translation and testament.</p>
-        </article>
-        <article class="card">
-          <h3 class="lang-ja" lang="ja">344,798件のオフライン相互参照</h3>
-          <h3 class="lang-en" lang="en">344,798 Offline Cross-References</h3>
-          <p class="lang-ja" lang="ja">29,363 節に紐づく計 344,798 件の相互参照データをアプリ内に収録。節をタップしてアクションシートから相互参照を選ぶと、関連箇所や並行記事をすぐ開けます。続けてジャンプしても履歴が積まれ、「← 元の書名 章:節 に戻る」ピルから1つずつ戻れます。</p>
-          <p class="lang-en" lang="en">Explore 344,798 bundled cross-reference links keyed to 29,363 verses. Tap a verse to open the action sheet, choose a cross-reference to jump to related or parallel passages, and step back one passage at a time with the back pill as jumps stack.</p>
-          <p class="lang-ja" lang="ja">相互参照データ: Treasury of Scripture Knowledge / OpenBible.info（CC BY）</p>
-          <p class="lang-en" lang="en">Cross-references: Treasury of Scripture Knowledge / OpenBible.info (CC BY)</p>
-        </article>
-        <article class="card">
-          <h3 class="lang-ja" lang="ja">起動直後から軽快な操作感</h3>
-          <h3 class="lang-en" lang="en">Fast, Responsive Verse Lookup</h3>
-          <p class="lang-ja" lang="ja">表示中の訳だけを読み込み、相互参照データや KJV イタリック情報をバックグラウンドで先読みしてメモリ上に保持します。単独表示や任意の2訳ペア表示、縦書き・横書き・ふりがな・段落モード、Light / Dark / Sepia の各テーマでも、節タップやハイライト切り替えのたびに章全体を作り直しません。</p>
-          <p class="lang-en" lang="en">Only the editions on screen are loaded. Cross-reference and KJV italics tables are preloaded in the background and kept in memory. Verse taps and highlight changes do not rebuild the whole chapter across single reading, any two-edition parallel view, vertical or horizontal layout, furigana, paragraph mode, and Light, Dark, and Sepia themes.</p>
-        </article>
-        <article class="card">
-          <h3 class="lang-ja" lang="ja">全14訳のiOSシステム読み上げ</h3>
-          <h3 class="lang-en" lang="en">iOS System Speech for All 14 Editions</h3>
-          <p class="lang-ja" lang="ja">全14訳すべてに対応したiOSシステム読み上げ機能（章の連続再生・速度変更・端末内ボイス選択対応）を備えています。本文を読む・比べることが中心です。</p>
-          <p class="lang-en" lang="en">iOS system speech works with all 14 editions, including continuous chapter playback, speed control, and on-device voice selection. Reading and comparing the text remain the focus.</p>
-          <p class="lang-ja" lang="ja">読み上げ機能は iOS 標準の音声合成エンジンを利用しているため、音質や発音の正確さは端末内の音声データや OS の仕様に依存します。iOS の『設定 ＞ アクセシビリティ ＞ 読み上げコンテンツ ＞ 声』から高品質な音声（拡張・プレミアム）を追加できます。なお、文語訳の古語表記や、聖書ヘブライ語・ギリシャ語（現代ギリシャ語エンジンを使用）・ラテン語（他言語エンジンで代用）では、歴史的な発音と異なる読み方や誤読が生じる場合があります。</p>
-          <p class="lang-en" lang="en">Text-to-speech uses the built-in iOS speech engine; quality and pronunciation depend on installed system voices and OS behavior. Higher-quality Enhanced or Premium voices can be downloaded in iOS Settings &gt; Accessibility &gt; Spoken Content &gt; Voices. Because system engines target modern languages, classical Japanese, Biblical Hebrew, Koine Greek (using a modern Greek voice), and Latin (using a fallback voice) may differ from historical pronunciations or include occasional misreadings.</p>
-        </article>
-        <article class="card">
-          <h3 class="lang-ja">完全無料＆広告なし</h3>
-          <h3 class="lang-en">Completely free, with no ads</h3>
-          <p class="lang-ja">アカウント登録は不要です。広告も課金による機能解放もなく、すべての機能を無料でお使いいただけます。</p>
-          <p class="lang-en">No account is required. There are no ads and no paid unlocks. Every feature is available at no charge.</p>
+          <h3 class="lang-ja">検索・手書きノート・完全無料</h3>
+          <h3 class="lang-en">Smart Search, Notes &amp; Ad-Free</h3>
+          <p class="lang-ja">母音記号やアクセントを省いた原典検索、長押し辞書連携、ハイライトや手書きメモを端末内に安全保存。広告や追加課金は一切ありません。</p>
+          <p class="lang-en">Search original texts without diacritics, look up words via system dictionary, and keep highlights and handwritten notes private on your device—100% ad-free.</p>
         </article>
       </div>
     </section>
@@ -808,7 +799,7 @@
           <li><strong>節を保存する・通読を続ける（しおり / 通読タブ）</strong><br>
             繰り返し開く節はしおりタブに保存しておくとすぐ呼び出せます。日々の読書ペース管理には通読タブを使います。</li>
           <li><strong>表示の調整とバックアップ（設定タブ）</strong><br>
-            表示に関する設定は設定タブにまとまっています。バックアップの書き出しは、必要なときに設定タブから手動で実行します。通常の閲覧やスクロール中にバックアップ用データが読み出されたり書き出されたりすることはありません。</li>
+            表示に関する設定は設定タブにまとまっています。CJKは明朝とゴシック、欧文・ギリシャ語・ヘブライ語は3書体から選べます。文字サイズと行間は東アジア・欧文ギリシャ語・ヘブライ語の3グループで個別に調整できます。バックアップの書き出しは、必要なときに設定タブから手動で実行します。通常の閲覧やスクロール中にバックアップ用データが読み出されたり書き出されたりすることはありません。</li>
         </ol>
         <ol class="guide lang-en" lang="en">
           <li><strong>Read and compare translations</strong><br>
@@ -820,7 +811,7 @@
           <li><strong>Save verses and keep a reading plan</strong><br>
             Store passages you revisit often in the Bookmarks tab. The Plans tab helps you keep track of your daily reading schedule.</li>
           <li><strong>Adjust settings and export backups</strong><br>
-            Display options live in the Settings tab. Run backup export from Settings whenever you want a copy of your data. Backups are not read or encoded during reading or scrolling.</li>
+            Display options live in the Settings tab. Choose Mincho or Gothic for CJK, and one of three typefaces for Latin, Greek, and Hebrew. Text size and line spacing can be adjusted independently for East Asian, Latin/Greek, and Hebrew. Run backup export from Settings whenever you want a copy of your data. Backups are not read or encoded during reading or scrolling.</li>
         </ol>
         <div class="faq lang-ja" lang="ja">
           <h3>よくある質問</h3>
