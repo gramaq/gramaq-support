@@ -221,14 +221,23 @@
     .lead { color: var(--muted); margin-top: 0; }
 
     .gallery {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
-      align-items: start;
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 6px 4px 18px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
     }
 
     .gallery figure {
+      flex: 0 0 auto;
+      width: min(220px, 68vw);
       margin: 0;
+      scroll-snap-align: start;
+    }
+
+    .gallery figure.shot-ipad {
+      width: min(420px, 86vw);
     }
 
     .gallery img {
@@ -237,7 +246,7 @@
       height: auto;
       border-radius: 22px;
       border: 1px solid rgba(153, 122, 40, 0.18);
-      box-shadow: var(--shadow);
+      box-shadow: 0 10px 28px rgba(11, 11, 12, 0.12);
       background: var(--cream-card);
     }
 
@@ -246,10 +255,6 @@
       color: var(--muted);
       font-size: 0.9rem;
       text-align: center;
-    }
-
-    .gallery-ipad {
-      margin-top: 28px;
     }
 
     .ipad-showcase {
@@ -489,20 +494,13 @@
     .site-footer a { color: var(--gold-soft); }
     .site-footer p { margin: 8px 0 0; font-size: 0.92rem; }
 
-    @media (max-width: 1100px) {
-      .gallery {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-      }
-    }
-
     @media (max-width: 760px) {
       .hero-copy .sp-only { display: inline; }
-      .gallery {
-        grid-template-columns: 1fr;
-        max-width: 360px;
-        margin: 0 auto;
-        gap: 28px;
+      .gallery figure {
+        width: min(240px, 78vw);
+      }
+      .gallery figure.shot-ipad {
+        width: min(340px, 88vw);
       }
     }
 
@@ -599,101 +597,6 @@
       </a>
     </section>
 
-    <section id="screenshots">
-      <h2 class="lang-ja" lang="ja">スクリーンショット</h2>
-      <h2 class="lang-en" lang="en">Screenshots</h2>
-      <p class="lead lang-ja" lang="ja">縦書きとルビ、対照表示、訳の選択、ヘブライ語原典、読み上げまで、TriWord の主な画面です。</p>
-      <p class="lead lang-en" lang="en">Vertical reading with ruby, parallel comparison, the edition picker, Biblical Hebrew, and speech playback.</p>
-      <div class="gallery lang-ja" lang="ja">
-        <figure>
-          <img src="screenshots/ja_iPhone/01_ja_sepia_vertical.png" alt="口語訳の縦書き表示（ルビオン）">
-          <figcaption>口語訳の縦書きとルビ</figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/ja_iPhone/02_ja_sepia_parallel.png" alt="口語訳と WEB の対照表示">
-          <figcaption>口語訳 × WEB の対照表示</figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/ja_iPhone/03_ja_sepia_picker.png" alt="全15訳の2列選択シート">
-          <figcaption>全15訳の選択シート</figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/ja_iPhone/04_ja_dark_hebrew.png" alt="ヘブライ語 WLC の右横書き表示">
-          <figcaption>ヘブライ語原典の右横書き</figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/ja_iPhone/05_ja_dark_tts_or_search.png" alt="口語訳から WEB への対照読み上げ">
-          <figcaption>対照読み上げミニプレイヤー</figcaption>
-        </figure>
-      </div>
-      <div class="gallery lang-en" lang="en">
-        <figure>
-          <img src="screenshots/en_iPhone/01_en_sepia_parallel.png" alt="WEB and KJV parallel reading with red letters">
-          <figcaption>WEB × KJV parallel reading</figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/en_iPhone/02_en_sepia_greek.png" alt="WEB and Textus Receptus parallel reading">
-          <figcaption>WEB × Greek original</figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/en_iPhone/03_en_sepia_picker.png" alt="Two-column edition picker with 15 translations">
-          <figcaption>Fifteen-edition picker</figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/en_iPhone/04_en_dark_vertical.png" alt="Vertical Japanese reading with ruby furigana">
-          <figcaption>Vertical reading with ruby</figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/en_iPhone/05_en_dark_hebrew_tts.png" alt="Hebrew WLC reading with TTS mini player">
-          <figcaption>Hebrew RTL with speech playback</figcaption>
-        </figure>
-      </div>
-      <div class="gallery gallery-ipad lang-ja" lang="ja">
-        <figure>
-          <img src="screenshots/ja_iPad/01_ja_sepia_vertical.png" alt="iPad での口語訳縦書き表示">
-          <figcaption>iPad：口語訳の縦書きとルビ</figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/ja_iPad/02_ja_sepia_parallel.png" alt="iPad での口語訳と WEB の2列対照表示">
-          <figcaption>iPad：口語訳 × WEB の2列対照</figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/ja_iPad/03_ja_sepia_picker.png" alt="iPad での全15訳選択シート">
-          <figcaption>iPad：全15訳の選択シート</figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/ja_iPad/04_ja_dark_hebrew.png" alt="iPad でのヘブライ語 WLC 右横書き表示">
-          <figcaption>iPad：ヘブライ語原典の右横書き</figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/ja_iPad/05_ja_dark_tts_or_search.png" alt="iPad での対照読み上げミニプレイヤー">
-          <figcaption>iPad：対照読み上げ</figcaption>
-        </figure>
-      </div>
-      <div class="gallery gallery-ipad lang-en" lang="en">
-        <figure>
-          <img src="screenshots/en_iPad/01_en_sepia_parallel.png" alt="iPad two-column WEB and KJV parallel reading">
-          <figcaption>iPad: WEB × KJV parallel reading</figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/en_iPad/02_en_sepia_greek.png" alt="iPad WEB and Textus Receptus parallel reading">
-          <figcaption>iPad: WEB × Greek original</figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/en_iPad/03_en_sepia_picker.png" alt="iPad two-column edition picker">
-          <figcaption>iPad: fifteen-edition picker</figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/en_iPad/04_en_dark_vertical.png" alt="iPad vertical Japanese reading with ruby">
-          <figcaption>iPad: vertical reading with ruby</figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/en_iPad/05_en_dark_hebrew_tts.png" alt="iPad Hebrew WLC with TTS mini player">
-          <figcaption>iPad: Hebrew RTL with speech playback</figcaption>
-        </figure>
-      </div>
-    </section>
-
     <section id="why-triword">
       <h2 class="lang-ja" lang="ja">TriWord に込められた3つの意味</h2>
       <h2 class="lang-en" lang="en">Why “TriWord”?</h2>
@@ -761,6 +664,77 @@
             <li><strong>Portuguese</strong>: Almeida 1911</li>
           </ul>
         </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <h2 class="lang-ja" lang="ja">スクリーンショット</h2>
+      <h2 class="lang-en" lang="en">Screenshots</h2>
+      <p class="lead lang-ja" lang="ja">縦書きとルビ、対照表示、訳の選択、ヘブライ語原典、読み上げまで、TriWord の主な画面です。</p>
+      <p class="lead lang-en" lang="en">Vertical reading with ruby, parallel comparison, the edition picker, Biblical Hebrew, and speech playback.</p>
+      <div class="lang-ja" lang="ja">
+      <div class="gallery">
+        <figure>
+          <img src="images/ja-iphone-01-sepia-vertical.jpg" alt="縦書き・ルビ表示（セピア）" width="600" height="1303">
+          <figcaption>縦書き・ルビ表示（セピア）</figcaption>
+        </figure>
+        <figure>
+          <img src="images/ja-iphone-02-sepia-parallel.jpg" alt="口語訳と WEB の対照表示（セピア）" width="600" height="1303">
+          <figcaption>対照表示（セピア）</figcaption>
+        </figure>
+        <figure>
+          <img src="images/ja-iphone-03-sepia-picker.jpg" alt="第1訳／第2訳の2列選択" width="600" height="1303">
+          <figcaption>第1訳／第2訳の2列選択</figcaption>
+        </figure>
+        <figure>
+          <img src="images/ja-iphone-04-dark-hebrew.jpg" alt="ヘブライ語原典（ダークモード）" width="600" height="1303">
+          <figcaption>ヘブライ語原典（ダークモード）</figcaption>
+        </figure>
+        <figure>
+          <img src="images/ja-iphone-05-dark-tts.jpg" alt="対照読み上げ（ダークモード）" width="600" height="1303">
+          <figcaption>対照読み上げ（ダークモード）</figcaption>
+        </figure>
+        <figure class="shot-ipad">
+          <img src="images/ja-ipad-sepia-parallel.jpg" alt="iPad の2列対照表示（セピア）" width="900" height="1200">
+          <figcaption>iPad 2列対照（セピア）</figcaption>
+        </figure>
+        <figure class="shot-ipad">
+          <img src="images/ja-ipad-dark-hebrew.jpg" alt="iPad のヘブライ語原典（ダークモード）" width="900" height="1200">
+          <figcaption>iPad ヘブライ語原典（ダークモード）</figcaption>
+        </figure>
+      </div>
+      </div>
+      <div class="lang-en" lang="en">
+      <div class="gallery">
+        <figure>
+          <img src="images/en-iphone-01-sepia-parallel.jpg" alt="WEB and KJV parallel reading (Sepia)" width="600" height="1303">
+          <figcaption>Parallel reading (Sepia)</figcaption>
+        </figure>
+        <figure>
+          <img src="images/en-iphone-02-sepia-greek.jpg" alt="WEB and Greek original parallel reading (Sepia)" width="600" height="1303">
+          <figcaption>Greek original parallel (Sepia)</figcaption>
+        </figure>
+        <figure>
+          <img src="images/en-iphone-03-sepia-picker.jpg" alt="Primary and secondary edition picker" width="600" height="1303">
+          <figcaption>Primary / Secondary picker</figcaption>
+        </figure>
+        <figure>
+          <img src="images/en-iphone-04-dark-vertical.jpg" alt="Vertical reading with ruby (Dark)" width="600" height="1303">
+          <figcaption>Vertical reading with ruby (Dark)</figcaption>
+        </figure>
+        <figure>
+          <img src="images/en-iphone-05-dark-hebrew-tts.jpg" alt="Hebrew original with speech playback (Dark)" width="600" height="1303">
+          <figcaption>Hebrew original with speech (Dark)</figcaption>
+        </figure>
+        <figure class="shot-ipad">
+          <img src="images/en-ipad-sepia-parallel.jpg" alt="iPad two-column parallel reading (Sepia)" width="900" height="1200">
+          <figcaption>iPad 2-column parallel (Sepia)</figcaption>
+        </figure>
+        <figure class="shot-ipad">
+          <img src="images/en-ipad-dark-vertical.jpg" alt="iPad vertical reading (Dark)" width="900" height="1200">
+          <figcaption>iPad vertical reading (Dark)</figcaption>
+        </figure>
+      </div>
       </div>
     </section>
 
